@@ -1,0 +1,43 @@
+def merge(arr, l, m, r):
+    # Create temp arrays
+    left = arr[l:m+1]
+    right = arr[m+1:r+1]
+
+    i = j = 0
+    k = l  # index for the main array
+
+    # Merge temp arrays back into arr[l..r]
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:
+            arr[k] = left[i]
+            i += 1
+        else:
+            arr[k] = right[j]
+            j += 1
+        k += 1
+
+    # Copy any remaining elements of left[]
+    while i < len(left):
+        arr[k] = left[i]
+        i += 1
+        k += 1
+
+    # Copy any remaining elements of right[]
+    while j < len(right):
+        arr[k] = right[j]
+        j += 1
+        k += 1
+
+
+def merge_sort(arr, l, r):
+    if l < r:
+        m = (l + r) // 2
+        merge_sort(arr, l, m)      # Sort first half
+        merge_sort(arr, m+1, r)    # Sort second half
+        merge(arr, l, m, r)        # Merge the sorted halves
+
+
+# Example usage for a single test case:
+arr = [4, 1, 3, 9, 7]
+merge_sort(arr, 0, len(arr)-1)
+print(arr)
